@@ -1,25 +1,6 @@
 #include <stdio.h>
-//Defining function to be use in later
-void Main_Menu(void);
-int User_Input(void);
-void Main_Menu_Selection(int input);
-void Tool_Menu_Selection(int input);
-void Print_Main_Menu(void);
-void Return_To_Main(void);
-void Print_Tool_Menu(void);
-void Print_History(void);
-void Clear_History(void);
-
-void Main_Menu_Option_1(void);
-void Main_Menu_Option_2(void);
-void Main_Menu_Option_3(void);
-void Main_Menu_Option_4(void);
-void Tool_Menu_Option_1(void);
-void Tool_Menu_Option_2(void);
-void Tool_Menu_Option_3(void);
-void Tool_Menu_Option_4(void);
-void Tool_Menu_Option_5(void);
-
+#include "ToolMenu.h"
+#include "MainMenu.h"
 //Define App's State in Main menu.
 typedef enum
 {
@@ -37,14 +18,11 @@ typedef enum{
     STATE_RC_TIME_CONSTANT,
 }ToolMenuState;
 
-
-
 int main(void)
 {
     //MainMenuState state = STATE_MAINMENU;
     Main_Menu();
     return 0;
-
 }
 
 
@@ -53,10 +31,6 @@ void Main_Menu(void) {
     Print_Main_Menu();
     int input = User_Input();
     Main_Menu_Selection(input);
-
-
-
-
 }
 
 
@@ -76,7 +50,6 @@ void Main_Menu_Selection(int input)
     {
         case 1:
             Main_Menu_Option_1();
-            
             break;
         case 2:
             Main_Menu_Option_2();
@@ -97,7 +70,6 @@ void Tool_Menu_Selection(int input)
     {
         case 1:
             Tool_Menu_Option_1();
-            
             break;
         case 2:
             Tool_Menu_Option_2();
@@ -108,67 +80,8 @@ void Tool_Menu_Selection(int input)
          case 4:
             Tool_Menu_Option_4();
             break;
+        case 5:
+            Tool_Menu_Option_5();
+            break;
     }
 }
-
-
-void Print_Main_Menu(void){
-printf("\n=================================\n");
-printf("=            Main Menu            =\n");
-printf("=================================\n");
-printf("=  1.Select Engineering Tools     =\n");
-printf("=  2.Check History                =\n");
-printf("=  3.Clear History                =\n");
-printf("=  4.Exit                         =\n");
-printf("=================================\n");
-}
-
-void Print_Tool_Menu(void){
-printf("\n=================================\n");
-printf("=            Tool Menu            =\n");
-printf("=================================\n");
-printf("=  1.Ohm's Law                    =\n");
-printf("=  2.Power                        =\n");
-printf("=  3.Combine Resistors            =\n");
-printf("=  4.RC Time Constant             =\n");
-printf("=  5.Exit                         =\n");
-printf("=================================\n");
-}
-
-void Main_Menu_Option_1(void){
-Print_Tool_Menu();
-Tool_Menu_Selection(User_Input());
-}
-
-void Main_Menu_Option_2(void){
-printf("Main Menu Option 2 selected\n");
-}
-
-void Main_Menu_Option_3(void){
-printf("Main Menu Option 3 selected\n");
-}
-
-void Main_Menu_Option_4(void){
-printf("Main Menu Option 4 selected\n");
-}
-
-void Tool_Menu_Option_1(void){
-printf("Tool Menu Option 1 selected\n");
-}
-
-void Tool_Menu_Option_2(void){
-printf("Tool Menu Option 2 selected\n");
-}   
-
-void Tool_Menu_Option_3(void){
-printf("Tool Menu Option 3 selected\n");    
-}
-
-void Tool_Menu_Option_4(void){
-printf("Tool Menu Option 4 selected\n");
-}
-
-void Tool_Menu_Option_5(void){
-printf("Tool Menu Option 5 selected\n");
-}
-
