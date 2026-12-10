@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "ToolMenu.h"
 #include "MainMenu.h"
+#include "History.h"
 
 
 void Print_Tool_Menu(void){
@@ -13,6 +14,28 @@ printf("=  3.Combine Resistors            =\n");
 printf("=  4.RC Time Constant             =\n");
 printf("=  5.Exit                         =\n");
 printf("=================================\n");
+}
+
+
+
+State Tool_Menu_Selection(int input)
+{   
+    
+    switch(input) 
+    {
+        case 1:
+            return STATE_OHMS_LAW;
+        case 2:
+            return STATE_POWER;
+        case 3:
+            return STATE_COMBINE_RESISTOR;
+        case 4:
+            return STATE_RC_TIME_CONSTANT;
+        case 5:
+            return STATE_MAINMENU;
+        default:
+            return STATE_TOOLMENU;
+    }
 }
 
 
@@ -33,6 +56,9 @@ if (choice == 1) {
     scanf("%lf", &resistance);
     double voltage = current * resistance;
     printf("Voltage (V) = %.2f\n", voltage);
+    char record[100];
+    snprintf(record, sizeof(record), "Voltage (V) = %.2f,Current (A) = %.2f,Resistance (Ω) = %.2f", voltage, current, resistance);
+    Add_To_History(record);
 } else if (choice == 2) {
     double voltage, resistance;
     printf("Enter voltage (V): ");
@@ -41,6 +67,9 @@ if (choice == 1) {
     scanf("%lf", &resistance);
     double current = voltage / resistance;
     printf("Current (A) = %.2f\n", current);
+    char record[100];
+    snprintf(record, sizeof(record), "Current (A) = %.2f,Voltage (V) = %.2f,Resistance (Ω) = %.2f", current, voltage, resistance);
+    Add_To_History(record);
 } else if (choice == 3) {
     double voltage, current, resistance;
     printf("Enter voltage (V): ");
@@ -49,6 +78,9 @@ if (choice == 1) {
     scanf("%lf", &current);
     resistance = voltage / current;
     printf("Resistance (Ω) = %.2f\n", resistance);
+    char record[100];
+    snprintf(record, sizeof(record), "Resistance (Ω) = %.2f,Voltage (V) = %.2f,Current (A) = %.2f", resistance, voltage, current);
+    Add_To_History(record);
 }
 }
 
@@ -67,6 +99,9 @@ if (choice == 1) {
     scanf("%lf", &current);
     double power = voltage * current;
     printf("Power (W) = %.2f\n", power);
+    char record[100];
+    snprintf(record, sizeof(record), "Power (W) = %.2f,Voltage (V) = %.2f,Current (A) = %.2f", power, voltage, current);
+    Add_To_History(record); 
 } else if (choice == 2) {
     double current, resistance;
     printf("Enter current (A): ");
@@ -75,6 +110,9 @@ if (choice == 1) {
     scanf("%lf", &resistance);
     double power = current * current * resistance;
     printf("Power (W) = %.2f\n", power);
+    char record[100];
+    snprintf(record, sizeof(record), "Power (W) = %.2f,Current (A) = %.2f,Resistance (Ω) = %.2f", power, current, resistance);
+    Add_To_History(record); 
 } else if (choice == 3) {
     double voltage, resistance;
     printf("Enter voltage (V): ");
@@ -83,6 +121,9 @@ if (choice == 1) {
     scanf("%lf", &resistance);
     double power = voltage * voltage / resistance;
     printf("Power (W) = %.2f\n", power);
+    char record[100];
+    snprintf(record, sizeof(record), "Power (W) = %.2f,Voltage (V) = %.2f,Resistance (Ω) = %.2f", power, voltage, resistance);
+    Add_To_History(record);
 }
 }
 
@@ -102,6 +143,9 @@ if (choice == 1) {
         printf("Enter resistance (Ω) of resistor %d: ", i + 1);
         scanf("%lf", &resistor);
         total_resistance += resistor;
+    char record[100];
+    snprintf(record, sizeof(record), "Total resistance in series (Ω) = %.2f", total_resistance);
+    Add_To_History(record);
     }
     printf("Total resistance in series (Ω) = %.2f\n", total_resistance);
 } else if (choice == 2) {
@@ -113,6 +157,9 @@ if (choice == 1) {
         printf("Enter resistance (Ω) of resistor %d: ", i + 1);
         scanf("%lf", &resistor);
         total_resistance += 1 / resistor;
+    char record[100];
+    snprintf(record, sizeof(record), "Total resistance in parallel (Ω) = %.2f", 1 / total_resistance);
+    Add_To_History(record);
     }
     total_resistance = 1 / total_resistance;
     printf("Total resistance in parallel (Ω) = %.2f\n", total_resistance);
@@ -128,11 +175,9 @@ void Tool_Menu_Option_4(void){
     scanf("%lf", &resistance);
     double time_constant = resistance * capacitance;
     printf("RC Time Constant (s) = %.2f\n", time_constant);
-}
-
-void Tool_Menu_Option_5(void){
-printf("Returning to main menu\n");
-Main_Menu();
+    char record[100];
+    snprintf(record, sizeof(record), "RC Time Constant (s) = %.2f,Capacitance (F) = %.2f,Resistance (Ω) = %.2f", time_constant, capacitance, resistance);
+    Add_To_History(record);
 }
 
 
